@@ -48,7 +48,7 @@ Then open the dashboard at http://127.0.0.1:8050 and the API docs at http://127.
 docker compose up --build
 ```
 
-This runs the API (with ingestion) and the dashboard as two containers from one non-root image, published on `127.0.0.1:8000` and `127.0.0.1:8050` only. To run only the API: `docker build -t tradewatch . && docker run --rm -p 127.0.0.1:8000:8000 tradewatch`.
+This runs the API (with ingestion) and the dashboard as two containers from one non-root image, published on `127.0.0.1:8000` and `127.0.0.1:8050` only. Each container has a health check that only confirms its HTTP server answers (`docker compose ps` shows the status), not that the Binance stream is connected. To run only the API: `docker build -t tradewatch . && docker run --rm -p 127.0.0.1:8000:8000 tradewatch`.
 
 ### Running the parts separately
 
